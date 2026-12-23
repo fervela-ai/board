@@ -161,6 +161,30 @@ header .btns button:disabled{opacity:.4; cursor:default;}
 #agOneBody li{padding-left:3px;margin-bottom:9px;}
 #agFull,#agLicense{border:0;background:transparent;color:var(--chair);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;}
 #agFull{display:block;margin-top:4px;padding:0;}
+#agStatRow{margin-top:8px;font-size:14px;line-height:1.6;color:var(--txt);}
+#agStatBtn{border:0;background:transparent;color:var(--chair);font:inherit;text-decoration:underline;cursor:pointer;padding:0 6px;}
+#agDemoRow{margin-top:8px;padding-top:10px;border-top:1px solid var(--line,rgba(128,128,128,.3));font-size:14px;line-height:1.6;}
+#agDemoRow[hidden],#agStatRow[hidden]{display:none;}
+#agDemoBtn{display:block;width:100%;border:1px solid var(--chair);border-radius:10px;background:transparent;color:var(--chair);font:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+#agDemoNote{display:block;margin-top:6px;}
+#agreeOverlay #fvkDemoView{position:fixed;inset:0;z-index:1;width:100vw!important;max-width:none!important;height:var(--aib-visual-height,100dvh)!important;max-height:none!important;margin:0!important;padding:0!important;border-radius:0!important;box-sizing:border-box;display:flex;flex-direction:column;background:var(--card);color:var(--txt);}
+#fvkDemoView button{min-height:44px;border:1px solid var(--sub);border-radius:10px;background:var(--card);color:var(--txt);padding:8px 16px;font:inherit;cursor:pointer;}
+#fvkDemoView .dvBar{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;background:#F5A623;color:#0D1B3D;font-size:14px;font-weight:600;line-height:1.4;}
+#fvkDemoView .dvBar span{flex:1;}
+#fvkDemoView .dvBar button{flex:none;background:#0D1B3D;color:#fff;border:0;}
+#fvkDemoView .dvBody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px max(16px,calc((100% - 720px)/2));font-size:16px;line-height:1.75;overflow-wrap:anywhere;outline:none;}
+#fvkDemoView .dvCount{font-size:14px;}
+#fvkDemoView h2{font-size:20px;margin:2px 0 12px;}
+#fvkDemoView .dvCard{border:1px solid var(--line,rgba(128,128,128,.3));border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+#fvkDemoView .dvCard h3{font-size:16px;margin:0 0 6px;color:var(--chair);}
+#fvkDemoView .dvText p{margin:0 0 10px;}
+#fvkDemoView .dvText ul,#fvkDemoView .dvText ol{margin:0 0 10px;padding-left:1.6em;}
+#fvkDemoView .dvText h3,#fvkDemoView .dvText h4,#fvkDemoView .dvText h5,#fvkDemoView .dvText h6{font-size:16px;margin:12px 0 4px;}
+#fvkDemoView .dvText>:last-child{margin-bottom:0;}
+#fvkDemoView .dvText pre{white-space:pre-wrap;overflow-wrap:anywhere;}
+#fvkDemoView .dvText table{display:block;max-width:100%;overflow-x:auto;}
+#fvkDemoView .dvFoot{display:flex;gap:10px;justify-content:space-between;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid var(--line,rgba(128,128,128,.3));}
+#fvkDemoView .dvFoot .dvMain{flex:1;max-width:420px;background:var(--chair);color:#fff;border-color:var(--chair);font-weight:700;}
 #agOneChkRow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:10px;font-size:15px;font-weight:700;}
 #agOneChkRow label{display:flex;align-items:center;gap:8px;cursor:pointer;}
 #agOneChkRow input{width:22px;height:22px;flex:none;cursor:pointer;}
@@ -908,7 +932,7 @@ html.aib-mobile .msg .body .mk button.on[data-v="1"]{background:#008B8B;border-c
 html.aib-mobile .msg .body .mk button.on[data-v="-1"]{background:#c0473f;border-color:#c0473f;color:#fff;opacity:1;}
 html.aib-mobile .msg>.rate{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;min-width:0;margin:10px 0 0;padding-top:8px;border-top:1px dashed #dec594;}
 html.aib-mobile .msg>.rate .rlab{font-size:13px;color:#6b5a36;white-space:nowrap;margin-right:2px;}
-html.aib-mobile .msg>.rate button{flex:1 1 0;min-width:0;max-width:46px;min-height:36px;padding:0;border:1px solid #dec594;border-radius:9px;background:#fffdf8;color:#0D1B3D;font-size:15px;}
+html.aib-mobile .msg>.rate button{flex:1 1 0;min-width:0;max-width:46px;min-height:44px;padding:0;border:1px solid #dec594;border-radius:9px;background:#fffdf8;color:#0D1B3D;font-size:15px;}
 html.aib-mobile .msg>.rate button.on{background:#0D1B3D;border-color:#0D1B3D;color:#F5C76B;font-weight:700;}
 html.aib-mobile .msg>.rate .star.on{background:#F5A623;border-color:#F5A623;color:#0D1B3D;}
 html.aib-mobile .aibCReportContent ul,html.aib-mobile .aibCReportContent ol{list-style-position:outside;padding-left:26px;margin-left:0;}
@@ -1173,6 +1197,10 @@ html.aib-mobile .aibPageEnter{animation:aibPageEnter .18s ease-out both;}
 @keyframes aibPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes aibSweep{to{background-position-x:-220%;}}
 @media (prefers-reduced-motion:reduce){html.aib-mobile .aibPageEnter{animation:none;}html.aib-mobile #aibCliSkeleton span,html.aib-mobile #wzResult.aibWaiting::after,html.aib-mobile #log .typing .dots i{animation:none;}}
+/* 12/20 長輩走查：手機小字補到 14px、刪席鈕加深（席卡只有 70px，不放大以免蓋住點名區）、按鈕高 44（只影響手機） */
+html.aib-mobile .mti .pin,html.aib-mobile .msg .who .time,html.aib-mobile .seat .srole,html.aib-mobile .plabel,html.aib-mobile .meetrow small,html.aib-mobile .msg>.rate .rlab{font-size:14px;}
+html.aib-mobile .seat .sx{opacity:.8;}
+html.aib-mobile .xbtn,html.aib-mobile .prow .act,html.aib-mobile .prow select,html.aib-mobile .meetbtns .act{min-height:44px;}
 #remoteSection[hidden],#remoteDetails[hidden],#remoteDisconnected[hidden],#remoteConnected[hidden]{display:none!important}
 #remoteSection .clirow label{cursor:pointer}
 #remoteDetails{margin:0 0 14px}
@@ -1210,15 +1238,15 @@ html.aib-remote #roomSel option[value="folder"]{display:none!important}
 <meta property="og:title" content="AI 董事會｜讓多個 AI 一起幫你想清楚一個決定">
 <meta property="og:description" content="你是主席，多個 AI 是你的董事——互相反駁、不准附和你，缺關鍵事實時停下來問你。免費，打開就能用。">
 <link rel="canonical" href="https://board.fervela.ai/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IcAifnbQB2WsTsihuTLHlUXx6RjX7EU2LaFbyBYUgDs=' 'sha256-+ySGcYh14bw03VtOTFVN1k7sLri238XRXsc0zH7q7Ac=' 'sha256-+2x1IPSckYZ/cGKD7ZQBXWjHJeT6xhf9EcUIbTdVdoU=' 'sha256-ZOgyNwukmbS+jpd2iekXJX6npNgb81GMb5Iag4uy6Hw=' 'sha256-kLkyOPGP9j0gOTpRENX7R3cDVbnl9KIwS/pWL3VyhBQ=' 'sha256-h0lslSqSLCHYgCjSO8hCI5znDJVEoNo22X4K0d+2aDs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.anthropic.com https://api.deepseek.com https://api.groq.com https://api.minimax.io https://api.mistral.ai https://api.moonshot.ai https://api.x.ai https://api.z.ai https://ark.cn-beijing.volces.com https://dashscope-intl.aliyuncs.com https://generativelanguage.googleapis.com https://openrouter.ai https://t.fervela.ai; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IcAifnbQB2WsTsihuTLHlUXx6RjX7EU2LaFbyBYUgDs=' 'sha256-ThwPA/u0SRT1cv+qStLaF/OXiGoUKPYDhUpRfyHLeRQ=' 'sha256-+2x1IPSckYZ/cGKD7ZQBXWjHJeT6xhf9EcUIbTdVdoU=' 'sha256-v5ke8Kqog1XY8k4WFJZs/3a7tsOFRNi+FCuM8C3Pdmg=' 'sha256-kLkyOPGP9j0gOTpRENX7R3cDVbnl9KIwS/pWL3VyhBQ=' 'sha256-+yekdC390O/qNx86m6t82Fox9RjTiGk25cZqQ9LNeRU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.anthropic.com https://api.deepseek.com https://api.groq.com https://api.minimax.io https://api.mistral.ai https://api.moonshot.ai https://api.x.ai https://api.z.ai https://ark.cn-beijing.volces.com https://dashscope-intl.aliyuncs.com https://generativelanguage.googleapis.com https://openrouter.ai https://t.fervela.ai; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <script>window.PWA_LICENSE = "AI 董事會 / AI Boardroom\n軟體授權條款 (Software License)\n© 2026 Fervela.ai — 保留一切權利 (All rights reserved)\n\n================================================================\n中文條款\n================================================================\n\n感謝你使用 AI 董事會。本軟體由 Fervela.ai 開發並免費提供，\n以下是使用規範，請花一分鐘看完。\n\n【你可以做的】\n\n  ✅ 免費在你自己的電腦上安裝與使用，不限次數、不限用途\n     （包含個人使用與你自己的商業決策）\n  ✅ 推薦給朋友、同事、家人——請轉傳官網連結：\n     https://fervela.ai/ai-boardroom/\n     （這樣他們拿到的永遠是最新版，也才收得到修正）\n  ✅ 為了自己使用而修改程式（例如新增角色、調整介面）\n\n【你不可以做的】\n\n  ❌ 移除或更改「Fervela.ai」品牌標示、LOGO 或版權聲明\n  ❌ 把本軟體（或其修改版）以自己或第三方的名義重新發佈\n  ❌ 販售本軟體，或將其包裝成付費產品／服務的一部分\n  ❌ 移除本授權條款檔案\n\n簡單說：自己用、推薦給別人，都歡迎；但請以轉傳官網的方式分享，\n不要自行散佈安裝檔——舊版一旦流出去，我們就沒辦法把修正送到\n那些人手上。也請不要把它改名換姓變成別人的作品，或拿去賣錢。\n\n【關於原始碼】\n\n本軟體以原始碼形式（HTML／Python）分發，這是刻意的設計——\n讓你能檢視它到底做了什麼、確認它沒有偷傳你的資料。\n可讀不等於可任意挪用：上述限制仍然適用。\n\n【免責聲明】\n\n本軟體按「現狀」提供，不附任何明示或默示的擔保。\nAI 產生的內容為決策參考，不構成專業意見；\n涉及投資、法律、醫療、房地產等重大決定，請諮詢持照專業人士。\n使用本軟體所產生的任何後果由使用者自行負責。\n\n【你的資料】\n\n會議記錄與 API 金鑰只存在你自己的裝置，開發者不會收到。\n但你提問的內容會送到你選擇的那家 AI，受該公司的隱私政策約束。\n完整說明見軟體內的「使用須知」。\n\n【聯絡】\n\n問題回報與授權洽詢：contact@fervela.ai\n\n================================================================\nEnglish Terms (summary)\n================================================================\n\n© 2026 Fervela.ai. All rights reserved.\n\nYOU MAY: use this software free of charge on your own computers\nfor any purpose, recommend it to others by sharing the official\nlink (https://fervela.ai/ai-boardroom/), and modify it for your\nown personal use.\n\nPlease share the link rather than passing the installer around:\nonce an old copy is circulating we can no longer deliver fixes to\nthe people holding it.\n\nYOU MAY NOT: remove or alter the \"Fervela.ai\" branding, logo, or\ncopyright notices; redistribute this software (or derivatives)\nunder another name or brand; sell it or bundle it into a paid\nproduct or service; or remove this license file.\n\nThe source is readable by design so you can verify what it does.\nReadable does not mean unrestricted — the terms above still apply.\n\nNO WARRANTY. Provided \"as is\". AI-generated content is for\ndecision support only and is not professional advice. For\nfinancial, legal, medical, or real-estate decisions, consult a\nlicensed professional. You are responsible for your own decisions.\n\nYOUR DATA: meeting records and API keys stay on your own device and\nthe developer never receives them. What you ask, however, is sent to\nthe AI provider you chose and is governed by their privacy policy.\nSee \"Before You Start\" inside the app for the full explanation.\n\nContact: contact@fervela.ai\n\n================================================================\nAI 董事會 by Fervela.ai — Research. Create. Share.\n";</script>
 <script>
 /* ==== PWA 墊片：engines.gen.js ==== */
 // ⚠️ 這是產物，不要手改 —— 由 src/export_engines.py 從 server.py 的 ENGINES 生成。
 // 要改型號、定價、免費層或 429 退讓順序，改 server.py 然後重跑 make_pwa.sh。
 // 慣例：models 陣列的順序＝品質順序＝免費型號壅塞時的退讓順序。
-const PWA_VERSION = "3.13";
-const PWA_BUILD = "1223-709069";
+const PWA_VERSION = "3.14";
+const PWA_BUILD = "1223-4d8232";
 const DIRECT_ENGINES = {
  "claude": {
   "label": "Claude",
@@ -1235,8 +1263,8 @@ const DIRECT_ENGINES = {
     "tier": "default"
    },
    {
-    "v": "claude-opus-5-5",
-    "name": "Opus 5.5",
+    "v": "claude-opus-5-6",
+    "name": "Opus 5.6",
     "tier": "flagship"
    },
    {
@@ -3049,6 +3077,94 @@ const DIRECT_HOSTS = [
     refreshUi();
   }
 
+  // ══ 同意前的唯讀示範（須知頁進來的；法遵長 12/23 判「改後可以」）═══════════
+  // 不走 enter()：不換席位、不建會議、不寫瀏覽器儲存、沒有輸入框，也不碰底下的 App（同意關卡照鎖）。
+  // 畫面整個蓋在須知框上，只有「看」和「離開」；離開、按上一頁、重新整理都回到還沒勾的須知頁。
+  var viewing = null;
+  function viewSteps() {
+    var L = isZh() ? "zh" : "en";
+    function said(k) { return SEATS.map(function (s) { return { who: s.name + "｜" + t("dv_role_" + s.engine), text: SAY[L][s.engine][k] }; }); }
+    // 題目最後一段講「改問別的」，這裡不能輸入所以不放；心智圖要靠會議畫面才畫得出來，也不放原始碼
+    var topic = TOPIC[L].split("\n\n").slice(0, -1).join("\n\n");
+    var report = REPORT[L].replace(/## [^\n]*\n```mindmap[\s\S]*?```\n*/, "");
+    return [
+      { title: t("dv_s1"), items: [{ who: t("who_chair"), text: topic }].concat(said("open")) },
+      { title: t("dv_s2"), items: said("r1").concat([{ who: t("dv_consensus"), text: EVAL[L][0] }]) },
+      { title: t("dv_s3"), items: said("r2").concat([{ who: t("dv_consensus"), text: EVAL[L][1] }]) },
+      { title: t("dv_s4"), items: [{ who: t("dv_report"), text: report }] }
+    ];
+  }
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function view() {
+    var gate = document.getElementById("agreeOverlay"), box = document.getElementById("agreeBox");
+    if (active || viewing || !gate || !box || !gate.classList.contains("show") || hasAgreed()) return;
+    var steps = viewSteps(), at = 0;
+    var root = make("div"); root.id = "fvkDemoView";
+    root.setAttribute("role", "document"); root.setAttribute("aria-label", t("demo_gate_btn"));
+    var bar = make("div", "dvBar"), note = make("span", "", t("demo_note")), out = make("button", "", t("dv_exit"));
+    note.setAttribute("role", "status"); out.type = "button";
+    bar.appendChild(note); bar.appendChild(out);
+    var body = make("div", "dvBody"); body.tabIndex = 0;
+    var foot = make("div", "dvFoot"), prev = make("button", "", t("dv_prev")), next = make("button", "dvMain");
+    prev.type = next.type = "button";
+    foot.appendChild(prev); foot.appendChild(next);
+    root.appendChild(bar); root.appendChild(body); root.appendChild(foot);
+    function paint() {
+      var st = steps[at];
+      body.textContent = "";
+      body.appendChild(make("div", "dvCount", (at + 1) + " / " + steps.length));
+      body.appendChild(make("h2", "", st.title));
+      st.items.forEach(function (it) {
+        var card = make("section", "dvCard");
+        card.appendChild(make("h3", "", it.who));
+        var c = make("div", "dvText"); c.innerHTML = mdToHtml(it.text);
+        card.appendChild(c); body.appendChild(card);
+      });
+      body.scrollTop = 0;
+      prev.style.visibility = at ? "" : "hidden";
+      next.textContent = at < steps.length - 1 ? t("dv_next") : t("dv_done");
+    }
+    prev.onclick = function () { if (at) { at--; paint(); body.focus(); } };
+    next.onclick = function () { if (at < steps.length - 1) { at++; paint(); body.focus(); } else leave(); };
+    out.onclick = leave;
+    root.addEventListener("keydown", function (ev) {
+      ev.stopPropagation();   // 不讓底下 App 的快速鍵收到
+      if (ev.key === "Escape") { ev.preventDefault(); leave(); return; }
+      if (ev.key !== "Tab") return;
+      var f = [out, body, prev, next].filter(function (e) { return e.style.visibility !== "hidden"; });
+      var i = f.indexOf(document.activeElement);
+      ev.preventDefault();
+      f[(i + (ev.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    });
+    box.style.display = "none";
+    gate.appendChild(root);
+    viewing = { root: root, box: box };
+    // 多一層瀏覽紀錄：手機按上一頁是回須知，不是離開網站
+    try { history.pushState(Object.assign({}, history.state, { fvkDemoView: true }), ""); } catch (e) {}
+    paint(); body.focus();
+  }
+  function closeView() {
+    if (!viewing) return;
+    viewing.root.remove();
+    viewing.box.style.display = "";
+    viewing = null;
+    var chk = document.getElementById("agChk"), ok = document.getElementById("agAccept");
+    if (chk) chk.checked = false;
+    if (ok) ok.disabled = true;
+    var btn = document.getElementById("agDemoBtn");
+    if (btn) btn.focus();
+  }
+  function leave() {
+    closeView();
+    try { if (history.state && history.state.fvkDemoView) history.back(); } catch (e) {}
+  }
+  window.addEventListener("popstate", closeView);
+
   // ══ 入口按鈕：掛在原本提示填金鑰的每個地方 ═════════════════════
   function makeBtn() {
     var b = document.createElement("button");
@@ -3117,6 +3233,7 @@ const DIRECT_HOSTS = [
     blocked: blocked,
     handle: handle,
     enter: enter,
+    view: view,
     exit: exit,
     topic: function () { return TOPIC[isZh() ? "zh" : "en"]; },
     // 以下兩個只給測試用：不碰畫面與儲存
@@ -3125,6 +3242,8 @@ const DIRECT_HOSTS = [
     _content: function () { return { seats: SEATS, say: SAY, evals: EVAL, report: REPORT, topic: TOPIC }; }
   };
 
+  // 桌機版這支檔較晚載入：須知頁可能已經畫好，補上示範按鈕
+  if (typeof gateExtrasRender === "function") gateExtrasRender();
   if (document.readyState === "complete") init();
   else window.addEventListener("load", init);
 })();
@@ -4358,6 +4477,8 @@ const DIRECT_HOSTS = [
   <div class="wbrand">by Fervela.ai　©&nbsp;2026 Fervela.ai</div>
   <div class="hint" id="agHint"></div>
   <div id="agOneBody" style="display:none"><ol id="agOneList"></ol><button type="button" id="agFull"></button></div>
+  <div id="agStatRow" hidden><span id="agStatTxt" role="status"></span><button type="button" id="agStatBtn"></button></div>
+  <div id="agDemoRow" hidden><button type="button" id="agDemoBtn"></button><span id="agDemoNote"></span></div>
   <div id="agBody"></div>
   <pre id="agText" style="display:none"></pre>
   <div id="agOneChkRow" style="display:none"><label for="agChk"><input type="checkbox" id="agChk"><span id="agOneChkLead"></span></label><button type="button" id="agLicense" aria-expanded="false"></button><span id="agOneChkTail"></span></div>
@@ -5445,13 +5566,13 @@ zh: {
     + '<div class="warn">另一面是：因為只存在你的裝置，<b>換裝置或清除瀏覽器資料就會不見</b>，'
     + '不會自動同步。重要的會議請用上面的「備份」存成檔案；網頁版請務必按'
     + '「分享 → 加入主畫面」，否則系統一段時間沒使用會把它清掉。</div>'
-    + '<div><b>匿名使用統計</b>：為了知道大家用到哪一步就離開、哪裡需要改，AI 董事會會在你<b>第一次</b>走到幾個固定步驟時（第一次打開、第一次接上 AI、第一次輸入問題、第一次開會、第一次看到決策報告），送出一則匿名紀錄給我們。每一步、每台裝置只送一次。'
+    + '<div><b>匿名使用統計</b>：為了知道大家用到哪一步就離開、哪裡需要改，AI 董事會會在你<b>第一次</b>走到幾個固定步驟時（第一次打開、第一次接上 AI、第一次輸入問題、第一次開會、第一次看到決策報告、第一次點某一題範例題（只記是第 1、2 或 3 題，不記題目內容，也不記你之後打的字）），送出一則匿名紀錄給我們。每一步、每台裝置只送一次。'
     + '<ul><li><b>只送</b>：產品名稱、版本、平台（Mac／Windows／網頁／手機遙控）、步驟名稱、日期（只到哪一天），以及距離第一次打開大約多久（只分「1 分鐘內」「1 小時內」這類區間）。</li>'
     + '<li><b>不送</b>：你的會議內容、問題、AI 的回答、API 金鑰、帳號、姓名、信箱、電話、位置、裝置或廣告編號。我們不會把這些紀錄對到任何人。</li>'
     + '<li><b>傳送時</b>：資料送到 t.fervela.ai（主機由 Cloudflare 提供，Cloudflare 是美國公司）。傳送時網路會帶出你的連線位址（IP），我們不儲存它。</li>'
     + '<li><b>保存</b>：我們不存單則紀錄，送來的資料會直接加進當天各步驟的次數，只保存這些總數。</li>'
     + '<li><b>能不能關</b>：可以在「設定 → 匿名使用統計」關掉，關掉後不再送出，裝置上還沒送出的也會一起清掉。</li></ul>'
-    + '這是 3.9 版起新增的；之前的版本不會送出。</div>',
+    + '這是 3.9 版起新增的；之前的版本不會送出。範例題這一步是 3.13 之後的版本才加入的；3.13 和更早的版本不會送出這一步。</div>',
   pdf_making:"正在產生 PDF…", pdf_done:"PDF 已下載 ✓",
   send_live:"補充送出", input_live_ph:"AI 思考中——你仍可補充，送出後當輪董事會立刻帶著它重想…（Enter 送出）",
   rate_live:"已記下。正在發言的這一位來不及看到，從下一位開始生效",
@@ -5809,13 +5930,13 @@ en: {
     + '<b>switching devices or clearing browser data loses it</b> — nothing syncs. Use Backup above '
     + 'for meetings you care about, and on the web version add it to your home screen, or the system '
     + 'may clear its storage after a period of disuse.</div>'
-    + '<div><b>Anonymous usage statistics</b>: To see where people stop and what needs improvement, AI Boardroom sends us one anonymous record the first time you reach each fixed step (first open, first AI connection, first question, first meeting, first decision report). Each step is sent once per device.'
+    + '<div><b>Anonymous usage statistics</b>: To see where people stop and what needs improvement, AI Boardroom sends us one anonymous record the first time you reach each fixed step (first open, first AI connection, first question, first meeting, first decision report, and the first tap on a sample question (we record only whether it was question 1, 2 or 3 — not the question text, and not anything you type afterward)). Each step is sent once per device.'
     + '<ul><li><b>Sent</b>: product, version, platform (Mac, Windows, web, or phone remote), step, calendar date, and a broad time band since first open.</li>'
     + '<li><b>Not sent</b>: meeting content, questions, AI answers, API keys, account details, names, email addresses, phone numbers, location, or device and advertising IDs. We do not link records to a person.</li>'
     + '<li><b>In transit</b>: records go to t.fervela.ai, hosted by Cloudflare, a US company. Your IP address accompanies the network request; we do not store it.</li>'
     + '<li><b>Retention</b>: we do not store individual records; incoming data is added straight into each step’s count for that day, and only those totals are kept.</li>'
     + '<li><b>Control</b>: turn this off in Settings → Anonymous usage statistics. No further records are sent, and pending records on your device are cleared.</li></ul>'
-    + 'This begins with version 3.9; earlier versions do not send these records.</div>',
+    + 'This begins with version 3.9; earlier versions do not send these records. The sample-question step was added after version 3.13; version 3.13 and earlier do not send it.</div>',
   pdf_making:"Generating PDF…", pdf_done:"PDF downloaded ✓",
   send_live:"Add Now", input_live_ph:"Directors are thinking — you can still add input; whoever is speaking will rethink with it (Enter to send)",
   rate_live:"Noted. The director currently speaking will not see it — it takes effect from the next one",
@@ -6153,12 +6274,12 @@ Object.assign(T.ja, {
   sy_priv_b:T.ja.sy_priv_b.replace(/^<b>.*?<\/b>/, '<b>キーは当社のホストに送信されず、当社のデータベースにも保存されません。会議の記録はお使いの端末に保存されます。</b>')
     .replace(/<\/ul>[\s\S]*?<br>/, '</ul>ウェブページを提供するホストはページファイルを配信します。<b>キーは受け取りません。</b>本製品のアカウントやログインは不要で、キーと会議記録は当社のデータベースに保存されません。<br>')
     .replace(/<br>[\s\S]*?(?=<div class="warn">)/, '<br>プログラムはキーを端末からAI提供元の公式アドレスに直接送信します。匿名統計はキーを含まず、別途 t.fervela.ai に送信します。会議記録は端末内に残ります。')
-    + '<div><b>匿名の利用統計</b>：利用者がどの段階で離れ、どこを改善すべきか知るため、初回起動、最初のAI接続、最初の質問、最初の会議、最初の決定レポートの各段階に初めて到達したとき、匿名記録を1件送信します。各段階は端末ごとに一度だけ送信します。'
+    + '<div><b>匿名の利用統計</b>：利用者がどの段階で離れ、どこを改善すべきか知るため、初回起動、最初のAI接続、最初の質問、最初の会議、最初の決定レポート、範例の質問を初めて押したとき（記録するのは第1・2・3問のどれかだけで、質問の内容や、その後に入力した文字は記録しません）の各段階に初めて到達したとき、匿名記録を1件送信します。各段階は端末ごとに一度だけ送信します。'
     + '<ul><li><b>送信するもの</b>：製品名、バージョン、プラットフォーム（Mac／Windows／ウェブ）、段階名、日付（日単位）、初回起動からの経過時間帯（1分以内、1時間以内など大まかな区分）。</li>'
     + '<li><b>送信しないもの</b>：会議内容、質問、AIの回答、APIキー、アカウント、氏名、メールアドレス、電話番号、位置情報、端末ID、広告ID。記録を個人に結び付けません。</li>'
     + '<li><b>送信時</b>：データは米国企業Cloudflareが提供するホスト t.fervela.ai に送られます。通信時に接続元IPアドレスは伝わりますが、当社は保存しません。</li>'
     + '<li><b>保存期間</b>：個別の記録は保存しません。送られたデータはその日の各ステップの回数に直接加算され、その合計数だけを保存します。</li>'
-    + '<li><b>停止方法</b>：「設定 → 匿名の利用統計」でオフにできます。以後送信せず、端末に残る未送信の記録も消去します。</li></ul>これはバージョン3.9からの新機能です。以前のバージョンは送信しません。</div>'
+    + '<li><b>停止方法</b>：「設定 → 匿名の利用統計」でオフにできます。以後送信せず、端末に残る未送信の記録も消去します。</li></ul>これはバージョン3.9からの新機能です。以前のバージョンは送信しません。範例の質問の段階は3.13より後のバージョンで追加されました。3.13以前のバージョンはこの段階を送信しません。</div>'
 });
 Object.assign(T.ko, {
   sy_funnel:"익명 사용 통계",
@@ -6167,12 +6288,12 @@ Object.assign(T.ko, {
   sy_priv_b:T.ko.sy_priv_b.replace(/^<b>.*?<\/b>/, '<b>키는 당사 호스트로 전송되거나 당사 데이터베이스에 저장되지 않습니다. 회의 기록은 사용자 기기에 저장됩니다.</b>')
     .replace(/<\/ul>[\s\S]*?<br>/, '</ul>웹페이지를 제공하는 호스트는 페이지 파일을 전달합니다. <b>키는 받지 않습니다.</b> 제품 계정이나 로그인이 필요 없으며 키와 회의 기록은 당사 데이터베이스에 저장되지 않습니다.<br>')
     .replace(/<br>[\s\S]*?(?=<div class="warn">)/, '<br>프로그램은 키를 사용자 기기에서 AI 업체의 공식 주소로 직접 보냅니다. 익명 통계는 키 없이 별도로 t.fervela.ai로 보냅니다. 회의 기록은 기기에 남습니다.')
-    + '<div><b>익명 사용 통계</b>: 사용자가 어느 단계에서 떠나는지, 무엇을 고쳐야 하는지 알기 위해 첫 실행, 첫 AI 연결, 첫 질문, 첫 회의, 첫 결정 보고서에 처음 도달할 때 익명 기록 한 건을 보냅니다. 각 단계는 기기당 한 번만 보냅니다.'
+    + '<div><b>익명 사용 통계</b>: 사용자가 어느 단계에서 떠나는지, 무엇을 고쳐야 하는지 알기 위해 첫 실행, 첫 AI 연결, 첫 질문, 첫 회의, 첫 결정 보고서, 예시 질문을 처음 누를 때(1·2·3번 중 몇 번인지만 기록하며, 질문 내용이나 그 뒤에 입력한 글은 기록하지 않습니다)에 처음 도달할 때 익명 기록 한 건을 보냅니다. 각 단계는 기기당 한 번만 보냅니다.'
     + '<ul><li><b>보내는 정보</b>: 제품명, 버전, 플랫폼(Mac／Windows／웹), 단계명, 날짜(일 단위), 첫 실행 후 대략적인 시간 구간(1분 이내, 1시간 이내 등).</li>'
     + '<li><b>보내지 않는 정보</b>: 회의 내용, 질문, AI 답변, API 키, 계정, 이름, 이메일, 전화번호, 위치, 기기 ID 또는 광고 ID. 기록을 개인과 연결하지 않습니다.</li>'
     + '<li><b>전송 시</b>: 데이터는 미국 회사 Cloudflare가 제공하는 t.fervela.ai로 전송됩니다. 연결 IP 주소가 네트워크 요청에 포함되지만 당사는 저장하지 않습니다.</li>'
     + '<li><b>보관</b>: 개별 기록은 저장하지 않습니다. 받은 데이터는 그날 각 단계의 횟수에 바로 더해지고, 그 합계만 보관합니다.</li>'
-    + '<li><b>끄기</b>: 「설정 → 익명 사용 통계」에서 끌 수 있습니다. 이후 전송하지 않으며 기기의 미전송 기록도 지웁니다.</li></ul>이 기능은 버전 3.9부터 적용됩니다. 이전 버전은 전송하지 않습니다.</div>'
+    + '<li><b>끄기</b>: 「설정 → 익명 사용 통계」에서 끌 수 있습니다. 이후 전송하지 않으며 기기의 미전송 기록도 지웁니다.</li></ul>이 기능은 버전 3.9부터 적용됩니다. 이전 버전은 전송하지 않습니다. 예시 질문 단계는 3.13 이후 버전에서 추가되었습니다. 3.13 및 이전 버전은 이 단계를 보내지 않습니다.</div>'
 });
 Object.assign(T.fil, {
   sy_funnel:"Anonymous na istatistika ng paggamit",
@@ -6181,12 +6302,12 @@ Object.assign(T.fil, {
   sy_priv_b:T.fil.sy_priv_b.replace(/^<b>.*?<\/b>/, '<b>Hindi ipinapadala ang mga key sa aming host o inilalagay sa aming database; sa sarili mong device nakatago ang mga tala ng pulong.</b>')
     .replace(/<\/ul>[\s\S]*?<br>/, '</ul>Ang host na naghahatid ng web page ay nagpapadala ng page file. <b>Hindi nito natatanggap ang key mo.</b> Hindi kailangan ng product account o sign-in, at hindi iniimbak sa aming database ang mga key o talaan ng pulong.<br>')
     .replace(/<br>[\s\S]*?(?=<div class="warn">)/, '<br>Direktang ipinapadala ng programa ang key mula sa device mo sa opisyal na address ng AI provider. Ang anonymous na istatistika ay hiwalay na ipinapadala sa t.fervela.ai nang walang key. Nananatili sa device mo ang talaan ng pulong.')
-    + '<div><b>Anonymous na istatistika ng paggamit</b>: Para malaman kung saang hakbang umaalis ang mga tao at ano ang dapat ayusin, nagpapadala ang AI Boardroom ng isang anonymous na tala sa unang pagbukas, unang pagkonekta ng AI, unang tanong, unang pulong, at unang ulat ng desisyon. Isang beses lang bawat hakbang at device.'
+    + '<div><b>Anonymous na istatistika ng paggamit</b>: Para malaman kung saang hakbang umaalis ang mga tao at ano ang dapat ayusin, nagpapadala ang AI Boardroom ng isang anonymous na tala sa unang pagbukas, unang pagkonekta ng AI, unang tanong, unang pulong, unang ulat ng desisyon, at unang pindot sa isang halimbawang tanong (itinatala lang kung tanong 1, 2 o 3 ito — hindi ang laman ng tanong, at hindi ang anumang itina-type mo pagkatapos). Isang beses lang bawat hakbang at device.'
     + '<ul><li><b>Ipinapadala</b>: pangalan ng produkto, bersyon, platform (Mac／Windows／web／remote sa telepono), pangalan ng hakbang, petsa (araw lang), at malawak na pagitan ng oras mula sa unang pagbukas (gaya ng sa loob ng 1 minuto o 1 oras).</li>'
     + '<li><b>Hindi ipinapadala</b>: nilalaman ng pulong, mga tanong, sagot ng AI, API key, account, pangalan, email, telepono, lokasyon, device ID o advertising ID. Hindi namin iniuugnay ang mga tala sa sinumang tao.</li>'
     + '<li><b>Sa pagpapadala</b>: napupunta ang data sa t.fervela.ai, na hino-host ng Cloudflare, isang kompanyang Amerikano. Kasama sa network request ang iyong IP address, ngunit hindi namin ito iniimbak.</li>'
     + '<li><b>Pagpapanatili</b>: hindi kami nag-iimbak ng bawat tala; idinadagdag agad ang natanggap na datos sa bilang ng bawat hakbang sa araw na iyon, at ang mga kabuuang iyon lang ang itinatago.</li>'
-    + '<li><b>Pagpatay</b>: patayin sa “Settings → Anonymous na istatistika ng paggamit.” Wala nang ipapadala at buburahin din ang hindi pa naipadalang tala sa device.</li></ul>Bago ito sa bersyon 3.9; hindi nagpapadala ang mga naunang bersyon.</div>'
+    + '<li><b>Pagpatay</b>: patayin sa “Settings → Anonymous na istatistika ng paggamit.” Wala nang ipapadala at buburahin din ang hindi pa naipadalang tala sa device.</li></ul>Bago ito sa bersyon 3.9; hindi nagpapadala ang mga naunang bersyon. Idinagdag ang hakbang ng halimbawang tanong pagkatapos ng bersyon 3.13; hindi ito ipinapadala ng bersyon 3.13 at mga naunang bersyon.</div>'
 });
 // 同 Wi-Fi 手機遙控。手機只連自己的電腦，文案與資料處理對照規格 v0.2 §6。
 Object.assign(T.zh, {
@@ -6392,6 +6513,12 @@ Object.assign(T.en,{mobile_too_long:n=>`${n}'s free limit cannot fit this meetin
 Object.assign(T.ja,{mobile_too_long:n=>`${n} の無料枠ではこの会議の長さを処理できません。新しい会議を始めるか、内容を短くしてください。`,mobile_rate_limited:n=>`${n} の利用上限に達しました。後で試すか、別のサービスを選んでください。`,mobile_busy:n=>`${n} は現在混み合っています。後でもう一度お試しください。`,mobile_timeout:n=>`${n} から時間内に応答がありませんでした。後で試すか、別のサービスを選んでください。`,mobile_network:n=>`${n} に接続できません。通信状態を確認してください。`,mobile_connect_failed:n=>`${n} への接続に失敗しました。後でもう一度お試しください。`});
 Object.assign(T.ko,{mobile_too_long:n=>`${n} 무료 한도로 이 회의를 처리할 수 없습니다. 새 회의를 시작하거나 내용을 줄이세요.`,mobile_rate_limited:n=>`${n} 이용 한도에 도달했습니다. 나중에 다시 시도하거나 다른 업체를 선택하세요.`,mobile_busy:n=>`${n}에서 지금 요청이 많습니다. 나중에 다시 시도하세요.`,mobile_timeout:n=>`${n}에서 제시간에 응답하지 않았습니다. 나중에 다시 시도하거나 다른 업체를 선택하세요.`,mobile_network:n=>`${n}에 연결할 수 없습니다. 인터넷 연결을 확인하세요.`,mobile_connect_failed:n=>`${n} 연결에 실패했습니다. 나중에 다시 시도하세요.`});
 Object.assign(T.fil,{mobile_too_long:n=>`Hindi kasya ang pulong na ito sa libreng limitasyon ng ${n}. Magsimula ng bagong pulong o paikliin ito.`,mobile_rate_limited:n=>`Naabot ng ${n} ang limitasyon nito. Subukan mamaya o gumamit ng ibang provider.`,mobile_busy:n=>`Abala ang ${n} ngayon. Subukan muli mamaya.`,mobile_timeout:n=>`Hindi sumagot ang ${n} sa oras. Subukan mamaya o gumamit ng ibang provider.`,mobile_network:n=>`Hindi maabot ang ${n}. Suriin ang internet at subukan muli.`,mobile_connect_failed:n=>`Hindi makakonekta sa ${n}. Subukan muli mamaya.`});
+// 須知頁的示範與匿名統計告知（法遵長 12/23 定字；日、韓、菲寫明示範是英文）
+Object.assign(T.zh,{"demo_gate_btn": "先看一場示範", "demo_gate_note": "內容是預先寫好的，不會連線 AI，也不能輸入。要自己開會，仍要先看完須知並同意。", "gate_stat_on": "我們會收匿名使用統計（例如第一次打開），不含你的問題、會議和金鑰。", "gate_stat_turn_off": "關閉", "gate_stat_off": "匿名使用統計已關閉。", "gate_stat_turn_on": "開啟", "dv_exit": "離開示範", "dv_prev": "上一段", "dv_next": "看下一段", "dv_done": "看完了，回到須知", "dv_s1": "第 1 段：四位董事先說看法", "dv_s2": "第 2 段：互相反駁", "dv_s3": "第 3 段：最後立場", "dv_s4": "第 4 段：決策報告", "dv_consensus": "共識評估", "dv_report": "決策報告", "dv_role_claude": "風控董事", "dv_role_gpt": "成長董事", "dv_role_gemini": "財務董事", "dv_role_grok": "魔鬼代言人"});
+Object.assign(T.en,{"demo_gate_btn": "Watch a demo", "demo_gate_note": "Everything is pre-written. No AI is connected and you can't type. To run your own meeting, you still need to read the notes and agree.", "gate_stat_on": "We collect anonymous usage statistics (such as first open). They never include your questions, meetings or keys.", "gate_stat_turn_off": "Turn off", "gate_stat_off": "Anonymous usage statistics are off.", "gate_stat_turn_on": "Turn on", "dv_exit": "Exit demo", "dv_prev": "Back", "dv_next": "Next part", "dv_done": "Done, back to the notes", "dv_s1": "Part 1: Four directors give their views", "dv_s2": "Part 2: They challenge each other", "dv_s3": "Part 3: Final positions", "dv_s4": "Part 4: Decision report", "dv_consensus": "Consensus check", "dv_report": "Decision report", "dv_role_claude": "Risk Director", "dv_role_gpt": "Growth Director", "dv_role_gemini": "Finance Director", "dv_role_grok": "Devil's Advocate"});
+Object.assign(T.ja,{"demo_gate_btn": "まずデモを見る", "demo_gate_note": "デモの内容は英語です。すべて事前に用意されたもので、AI には接続せず、入力もできません。自分の会議を開くには、注意事項を読んで同意する必要があります。", "gate_stat_on": "匿名の利用統計（初回起動など）を収集します。質問、会議、キーは含みません。", "gate_stat_turn_off": "オフにする", "gate_stat_off": "匿名の利用統計はオフです。", "gate_stat_turn_on": "オンにする", "dv_exit": "デモを終了", "dv_prev": "戻る", "dv_next": "次へ", "dv_done": "注意事項に戻る", "dv_s1": "1：4人の取締役の意見", "dv_s2": "2：互いに反論", "dv_s3": "3：最終的な立場", "dv_s4": "4：意思決定レポート", "dv_consensus": "合意度の評価", "dv_report": "意思決定レポート", "dv_role_claude": "リスク担当", "dv_role_gpt": "成長担当", "dv_role_gemini": "財務担当", "dv_role_grok": "あえて反対する役"});
+Object.assign(T.ko,{"demo_gate_btn": "먼저 데모 보기", "demo_gate_note": "데모 내용은 영어입니다. 모두 미리 작성된 것이며 AI에 연결하지 않고 입력도 할 수 없습니다. 직접 회의를 열려면 안내를 읽고 동의해야 합니다.", "gate_stat_on": "익명 사용 통계(첫 실행 등)를 수집합니다. 질문, 회의, 키는 포함하지 않습니다.", "gate_stat_turn_off": "끄기", "gate_stat_off": "익명 사용 통계가 꺼져 있습니다.", "gate_stat_turn_on": "켜기", "dv_exit": "데모 나가기", "dv_prev": "이전", "dv_next": "다음", "dv_done": "안내로 돌아가기", "dv_s1": "1: 네 이사의 의견", "dv_s2": "2: 서로 반박", "dv_s3": "3: 최종 입장", "dv_s4": "4: 결정 보고서", "dv_consensus": "합의 평가", "dv_report": "결정 보고서", "dv_role_claude": "리스크 이사", "dv_role_gpt": "성장 이사", "dv_role_gemini": "재무 이사", "dv_role_grok": "반대 의견 담당"});
+Object.assign(T.fil,{"demo_gate_btn": "Manood muna ng demo", "demo_gate_note": "Nasa Ingles ang demo. Nakahanda na ang lahat ng nilalaman. Walang AI na nakakonekta at hindi ka makakapag-type. Para magsimula ng sarili mong pulong, kailangan mo pa ring basahin ang paunawa at sumang-ayon.", "gate_stat_on": "Nangongolekta kami ng anonymous na istatistika ng paggamit (gaya ng unang pagbukas). Hindi kasama ang mga tanong, pulong, at key mo.", "gate_stat_turn_off": "I-off", "gate_stat_off": "Naka-off ang anonymous na istatistika ng paggamit.", "gate_stat_turn_on": "I-on", "dv_exit": "Umalis sa demo", "dv_prev": "Bumalik", "dv_next": "Susunod", "dv_done": "Bumalik sa paunawa", "dv_s1": "1: Pananaw ng apat na direktor", "dv_s2": "2: Pagsalungat sa isa't isa", "dv_s3": "3: Huling posisyon", "dv_s4": "4: Ulat ng desisyon", "dv_consensus": "Pagsusuri ng pagkakasundo", "dv_report": "Ulat ng desisyon", "dv_role_claude": "Direktor sa Panganib", "dv_role_gpt": "Direktor sa Paglago", "dv_role_gemini": "Direktor sa Pananalapi", "dv_role_grok": "Tagasalungat"});
 // 免金鑰示範會議（src/pwa/demo.js）：匯出標示與擋下操作的提示；桌機版由下方啟動段落載入 /demo.js。
 Object.assign(T.zh,{demo_try:"先看一場示範會議",demo_word:"示範",demo_note:"示範模式：本內容是預先寫好的範例，未連線任何 AI。",demo_engines:"示範（預先寫好的範例，未使用任何 AI 引擎）",demo_exit_first:"示範中不能這樣做，請先離開示範。"});
 Object.assign(T.en,{demo_try:"See a demo meeting first",demo_word:"Demo",demo_note:"Demo mode: this content is a pre-written example; no AI was contacted.",demo_engines:"Demo (pre-written example, no AI engine used)",demo_exit_first:"Not available in the demo. Please exit the demo first."});
@@ -6613,7 +6740,7 @@ function initFunnel(s){
   const funnelOptions = {
     product:'boardroom', endpoint:'https://t.fervela.ai/e', version:APPVER,
     platform:s.pwa ? 'web' : s.os,
-    allow:['首次打開','接上第一家 AI','輸入第一個問題','按開會','第一個成果','按分享','回訪_d1','回訪_d7','回訪_d30','版本啟動','今天打開']
+    allow:['首次打開','接上第一家 AI','輸入第一個問題','按開會','第一個成果','按分享','回訪_d1','回訪_d7','回訪_d30','版本啟動','今天打開','點範例題_1','點範例題_2','點範例題_3']
   };
   if (isNativeApp()) funnelOptions.platform = 'ios';
   if(AIB_REMOTE){
@@ -10217,6 +10344,12 @@ document.addEventListener("click", e=>{
   const b = e.target.closest && e.target.closest("#exampleQs button[data-ex]");
   if (!b) return;
   input.value = t("ex_q"+b.dataset.ex);
+  // 只記第幾題（法遵 12/21 核可字句），不送題目文字；每台每題只送一次由 FervelaFunnel 管。
+  if (window.FervelaFunnel){
+    if (b.dataset.ex==='1') FervelaFunnel.step('點範例題_1');
+    else if (b.dataset.ex==='2') FervelaFunnel.step('點範例題_2');
+    else if (b.dataset.ex==='3') FervelaFunnel.step('點範例題_3');
+  }
   input.dispatchEvent(new Event("input", {bubbles:true}));
   input.focus();
 });
@@ -11772,7 +11905,36 @@ function onepageItem(i){
   if (i===0 && typeof DIRECT_ENGINES !== "undefined" && ONE_P1_TEXT_ONLY[LANG]) copy = copy.replace(...ONE_P1_TEXT_ONLY[LANG]);
   return copy;
 }
+// 須知頁五件事下面的兩列：匿名統計的告知與開關、先看一場示範（字句：法遵長 12/23）
+function gateExtrasRender(){
+  // iPhone 版是同意後先問才送統計，不能寫成已經在收；示範入口這次也不動 iPhone 版
+  const web = !isNativeApp();
+  const stat = web && window.AIB_SHELL !== true && !!FUNNEL_STATUS && !FUNNEL_STATUS.no_count;
+  $("#agStatRow").hidden = !stat;
+  if (stat){
+    let on = true;
+    try{ on = localStorage.getItem("ffunnel:boardroom:optout") !== "1"; }catch(e){}
+    $("#agStatTxt").textContent = t(on ? "gate_stat_on" : "gate_stat_off");
+    $("#agStatBtn").textContent = t(on ? "gate_stat_turn_off" : "gate_stat_turn_on");
+    $("#agStatBtn").onclick = ()=>{
+      // 跟設定裡的是同一個開關：改同一個勾選框、走同一段處理
+      const chk = $("#funnelChk");
+      chk.checked = !on;
+      chk.onchange({target:chk});
+      try{ if (on) localStorage.setItem("ffunnel:boardroom:optout","1"); else localStorage.removeItem("ffunnel:boardroom:optout"); }catch(e){}
+      gateExtrasRender();
+    };
+  }
+  const demo = web && typeof window.FVK_DEMO?.view === "function";
+  $("#agDemoRow").hidden = !demo;
+  if (demo){
+    $("#agDemoBtn").textContent = t("demo_gate_btn");
+    $("#agDemoNote").textContent = t("demo_gate_note");
+    $("#agDemoBtn").onclick = ()=>window.FVK_DEMO.view();
+  }
+}
 function onepageRender(){
+  gateExtrasRender();
   $("#agTitle").textContent = t("one_title");
   $("#agHint").style.display = "none";
   $("#agOneBody").style.display = "";
@@ -11798,6 +11960,7 @@ function onepageRender(){
 }
 // 十頁始終唯讀；回到一頁才可同意。
 function riskRender(){
+  $("#agStatRow").hidden = $("#agDemoRow").hidden = true;
   const last = riskPage === RISK_PAGES;
   $("#agHint").style.display = "";
   $("#agOneBody").style.display = "none";
